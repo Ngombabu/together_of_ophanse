@@ -7,11 +7,15 @@ git remote add origin https://github.com/Ngombabu/together_of_ophanse.git
 git status
     cette commande permet de voir les statu du repository
 
-git add nom_du_fichier 
+git add nom_du_fichier  ou . pour tout les repertoire du projet 
    permet de dire à git de suivre un fichier est que toutes 
    les modification effectuer sur un fichiere seron pris en compte 
 
 git commit 
-  permet de dire à git de stocke toute les modification dans git pour push plutard 
+  permet de dire à git de stocke toute les modification dans git pour push plutard  
+   ecrire un message ensuite echape puis tapeer la commande :
+   :wq pour quiter  et confirmer les message
+   :q! quitter sans confirmation donc annule les message 
+
 
   
