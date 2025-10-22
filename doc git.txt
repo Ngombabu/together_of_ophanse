@@ -16,6 +16,7 @@ git commit
    ecrire un message ensuite echape puis tapeer la commande :
    :wq pour quiter  et confirmer les message
    :q! quitter sans confirmation donc annule les message 
-
+   
+git push origin main 
 
   
