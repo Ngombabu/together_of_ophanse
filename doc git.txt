@@ -1,0 +1,17 @@
+git init 
+  initialisation du repository
+
+git remote add origin https://github.com/Ngombabu/together_of_ophanse.git 
+  lie les dossier local au repo en ligen sur github 
+
+git status
+    cette commande permet de voir les statu du repository
+
+git add nom_du_fichier 
+   permet de dire à git de suivre un fichier est que toutes 
+   les modification effectuer sur un fichiere seron pris en compte 
+
+git commit 
+  permet de dire à git de stocke toute les modification dans git pour push plutard 
+
+  

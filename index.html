@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together for Orphans - Ton cœur peut changer une vie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #E63946;
+            --secondary: #457B9D;
+            --accent: #A8DADC;
+            --light: #F1FAEE;
+            --dark: #1D3557;
+            --gold: #FFD166;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Bannière de développement */
+        .dev-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 10px;
+            z-index: 2000;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 30px; /* Ajusté pour la bannière de développement */
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            padding: 10px 0;
+            top: 0; /* Quand on scroll, la bannière disparaît */
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(29, 53, 87, 0.8), rgba(29, 53, 87, 0.9)), url('orphelin.avif') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 110px; /* Ajusté pour la bannière + header */
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            color: var(--gold);
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover {
+            transform: rotate(0deg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .vision-mission {
+            background-color: var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vision-mission-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .vision, .mission {
+            flex: 1;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .vision:hover, .mission:hover {
+            transform: translateY(-10px);
+        }
+        
+        .vision h3, .mission h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .values {
+            background-color: var(--light);
+        }
+        
+        .values-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .value-card {
+            background: white;
+            width: 250px;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--primary);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .value-card h4 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .structure {
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        .structure .section-title h2 {
+            color: var(--gold);
+        }
+        
+        .structure .section-title h2::after {
+            background-color: var(--gold);
+        }
+        
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .org-item {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 0 15px;
+            min-width: 220px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .org-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.05);
+        }
+        
+        .org-item h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        /* Nouveaux styles pour les photos des membres du comité */
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, var(--secondary), var(--dark));
+        }
+        
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: grayscale(30%);
+        }
+        
+        .org-item:hover .member-photo img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+        
+        /* Effet de superposition pour les images */
+        .member-photo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(29, 53, 87, 0.5) 100%);
+            border-radius: 50%;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .org-item:hover .member-photo::after {
+            opacity: 0.3;
+        }
+        
+        /* Style pour le nom des membres */
+        .member-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        /* Style pour la position */
+        .member-position {
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        /* Style pour la description */
+        .member-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Membership Section Styles */
+        .membership {
+            background-color: var(--light);
+        }
+        
+        .membership-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .membership-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .membership-header h3 {
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .document-type {
+            color: var(--secondary);
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .membership-point {
+            margin-bottom: 30px;
+        }
+        
+        .membership-point h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .membership-point h4 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .membership-point ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .membership-point li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .membership-point li i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        
+        .membership-cta {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--accent);
+        }
+        
+        .contact {
+            background: linear-gradient(to right, var(--accent), var(--light));
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 5px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.2);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pop-up Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .popup-close:hover {
+            color: var(--primary);
+        }
+        
+        .popup-media {
+            margin-bottom: 20px;
+            max-height: 250px; /* Limite la hauteur du média */
+            overflow: hidden; /* Cache les débordements si le média est trop grand */
+            border-radius: 8px;
+        }
+        
+        .popup-media img,
+        .popup-media video {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover; /* Assure que l'image/vidéo couvre bien la zone */
+        }
+        
+        .popup-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .popup-content p {
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .vision-mission-container {
+                flex-direction: column;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 110px; /* Ajusté pour la bannière + header */
+                right: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 250px;
+                height: calc(100vh - 110px);
+                padding: 40px 20px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .member-photo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .org-item {
+                min-width: 200px;
+                margin: 0 10px 20px;
+            }
+            
+            .membership-content {
+                padding: 25px;
+            }
+            
+            .membership-header h3 {
+                font-size: 1.7rem;
+            }
+            
+            .membership-point h4 {
+                font-size: 1.2rem;
+            }
+
+            .popup-content {
+                max-width: 90%;
+                padding: 20px;
+            }
+            .popup-media {
+                max-height: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding-top: 90px; /* Ajusté pour la bannière + header mobile */
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 80%;
+                margin: 10px auto;
+            }
+            
+            .dev-banner {
+                font-size: 14px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+        <div class="dev-banner">
+            ⚠️ Site en cours de développement - Certaines fonctionnalités peuvent ne pas être disponibles
+        </div>
+    -->
+
+    <header id="header" style="top:0">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="logo.png"  style="width: 80px;" alt="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">Qui sommes-nous</a></li>
+                <li><a href="#vision">Vision & Mission</a></li>
+                <li><a href="#values">Nos Valeurs</a></li>
+                <li><a href="#structure">Structure</a></li>
+                <li><a href="#membership">Adhésion</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content" style="margin-top:25%;">
+            <h1>Ensemble pour les orphelins</h1>
+            <h2>"Ton cœur peut changer une vie"</h2>
+            <p>Nous œuvrons pour créer un environnement protecteur et bienveillant pour les orphelins et enfants délaissés en République Démocratique du Congo.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/243826765541?text=Bonjour,%20je%20souhaite%20faire%20un%20don%20pour%20soutenir%20votre%20cause." class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Faire un don
+                </a>
+                <a href="#about" class="btn btn-secondary">Découvrir notre action</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Qui sommes-nous ?</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text animate-on-scroll">
+                    <p><strong>Together for Orphans</strong> est une association humanitaire engagée à venir en aide aux orphelins et enfants délaissés en République Démocratique du Congo.</p>
+                    <p>Notre mission est de créer un environnement protecteur et bienveillant, favoriser l'éducation, la santé et le bien-être des enfants vulnérables, et mobiliser la communauté autour de cette cause.</p>
+                    <p>Nous croyons que chaque enfant mérite de grandir dans un environnement sécurisé, aimant et stimulant, peu importe les circonstances de sa vie.</p>
+                    <p>Depuis notre création, nous avons soutenu des centaines d'enfants à travers divers programmes éducatifs, sanitaires et sociaux.</p>
+                </div>
+                <div class="about-image animate-on-scroll">
+                    <img src="ophans.jpeg" alt="Enfants orphelins">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="vision-mission">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Vision & Mission</h2>
+            </div>
+            <div class="vision-mission-container">
+                <div class="vision animate-on-scroll">
+                    <h3>Notre Vision</h3>
+                    <p>Un monde où chaque orphelin trouve amour, protection et opportunités pour un avenir meilleur. Nous imaginons une société où chaque enfant, indépendamment de ses origines ou de sa situation familiale, a accès aux ressources nécessaires pour réaliser son plein potentiel.</p>
+                    <p>Un avenir où la vulnérabilité de l'enfance est transformée en force grâce à un soutien communautaire solidaire et durable.</p>
+                </div>
+                <div class="mission animate-on-scroll">
+                    <h3>Notre Mission</h3>
+                    <p>Œuvrer avec amour et foi pour améliorer la vie des orphelins en RDC, par des actions concrètes, un accompagnement durable, et la mobilisation de ressources.</p>
+                    <p>Nos actions se concentrent sur quatre piliers fondamentaux : l'éducation, la santé, la protection et l'autonomisation. Nous travaillons en partenariat avec les communautés locales pour créer des solutions durables qui répondent aux besoins spécifiques des enfants vulnérables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" class="values">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Valeurs</h2>
+            </div>
+            <div class="values-container">
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Amour</h4>
+                    <p>Agir avec compassion et bienveillance envers chaque enfant, en reconnaissant sa valeur unique et son potentiel illimité.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Engagement</h4>
+                    <p>Être présents et actifs pour la cause des orphelins, avec constance et dévouement dans toutes nos actions.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Transparence</h4>
+                    <p>Gérer avec honnêteté et clarté toutes nos ressources, en rendant compte de nos actions et de leur impact.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-people-carry"></i>
+                    </div>
+                    <h4>Solidarité</h4>
+                    <p>Travailler ensemble pour un impact durable, en créant des partenariats solides avec les communautés locales et les acteurs du changement.</p>
+                </div>
+                <div class="value-card animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-praying-hands"></i>
+                    </div>
+                    <h4>Foi</h4>
+                    <p>S'appuyer sur des principes spirituels pour guider nos actions et nourrir l'espoir d'un avenir meilleur pour chaque enfant.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="structure" class="structure">
+        <div class="container">
+            <div class="section-title">
+                <h2>Structure Organisationnelle</h2>
+            </div>
+            <div class="org-chart">
+                <div class="org-level">
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="lele-removebg-preview.png" alt="Deborah Lele">
+                        </div>
+                        <p class="member-name">Deborah Lele</p>
+                        <h4 class="member-position">Présidente</h4>
+                        <p class="member-description">Représente légalement l'association. Supervise la stratégie et les partenariats.</p>
+                    </div>
+                   <!-- <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="https://placehold.co/200x200/1D3557/FFFFFF?text=VP" alt="Vice-Président">
+                        </div>
+                        <p class="member-name">--  --</p>
+                        <h4 class="member-position">Vice-Président(e)</h4>
+                        <p class="member-description">Assiste le Président et le remplace en cas d'absence.</p>
+                    </div>-->
+                </div>
+
+                <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="conseiller.png" alt="Responsable Programmes"style='margin-top:5%;'>
+                        </div>
+                        <p class="member-name">Polycarpe Mindomba</p>
+                        <h4 class="member-position">Conseiller spécial & expert en orientation stratégique</h4>
+                        <p class="member-description">Planification et mise en œuvre des actions sur le terrain.</p>
+                </div>
+                
+                <div class="org-level">
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="secrectaire.png" alt="Secrétaire">
+                        </div>
+                        <p class="member-name">Blessing Mavungu</p>
+                        <h4 class="member-position">Secrétaire Général(e)</h4>
+                        <p class="member-description">Responsable de l'administration interne, de la communication interne et des convocations.</p>
+                    </div>
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="sr_lele-removebg-preview.png" alt="Trésorier">
+                        </div>
+                        <p class="member-name">Joyce Lele</p>
+                        <h4 class="member-position">Trésorier(ère)</h4>
+                        <p class="member-description">Gère les finances, les budgets et les rapports financiers.</p>
+                    </div>
+                </div>
+                
+                <div class="org-level">
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="communication.png" alt="Chris Ngombabu">
+                        </div>
+                        <p class="member-name">Chris Ngombabu</p>
+                        <h4 class="member-position">Communication & Médias</h4>
+                        <p class="member-description">Gestion des réseaux sociaux, site web, relations presse.</p>
+                    </div>
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="raissa-removebg-preview.png" alt="Responsable Programmes">
+                        </div>
+                        <p class="member-name">Raissa Molebo</p>
+                        <h4 class="member-position">Projets & Programmes</h4>
+                        <p class="member-description">Planification et mise en œuvre des actions sur le terrain.</p>
+                    </div>
+                    <!--<div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="https://placehold.co/200x200/1D3557/FFFFFF?text=PR" alt="Responsable Partenariats">
+                        </div>
+                        <p class="member-name">--  --</p>
+                        <h4 class="member-position">Partenariats & Relations</h4>
+                        <p class="member-description">Recherche et gestion des partenariats.</p>
+                    </div>-->
+                </div>
+                
+                <div class="org-level">
+                    <div class="org-item animate-on-scroll">
+                        <div class="member-photo">
+                            <img src="benevole.jpg" alt="Bénévoles">
+                        </div>
+                        <p class="member-name">Votre Équipe</p>
+                        <h4 class="member-position">Membres Actifs & Bénévoles</h4>
+                        <p class="member-description">Soutiennent les actions sur le terrain avec engagement et dévouement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership" class="membership">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conditions d'adhésion des membres</h2>
+            </div>
+            <div class="membership-content animate-on-scroll">
+                <div class="membership-header">
+                    <h3>Together for Orphans</h3>
+                    <p class="document-type">Document Officiel</p>
+                </div>
+                
+                <div class="membership-point">
+                    <h4><i class="fas fa-bullseye"></i> 1. Objectif de l'adhésion</h4>
+                    <p>Permettre à toute personne de bonne volonté de s'engager activement dans la mission de soutien aux orphelins et enfants vulnérables, à travers des actions concrètes, humanitaires et solidaires.</p>
+                </div>
+                
+                <div class="membership-point">
+                    <h4><i class="fas fa-list-alt"></i> 2. Conditions générales</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Être âgé(e) de 16 ans ou plus.</li>
+                        <li><i class="fas fa-check-circle"></i> Avoir une passion pour les actions humanitaires.</li>
+                        <li><i class="fas fa-check-circle"></i> Respecter les valeurs et règlements de l'association.</li>
+                        <li><i class="fas fa-check-circle"></i> Participer activement aux réunions et activités organisées.</li>
+                        <li><i class="fas fa-check-circle"></i> Remplir correctement le formulaire d'adhésion.</li>
+                        <li><i class="fas fa-check-circle"></i> Être intègre, respectueux(se) et collaboratif(ve).</li>
+                        <li><i class="fas fa-check-circle"></i> Accepter d'être assigné(e) à une équipe ou commission.</li>
+                        <li><i class="fas fa-check-circle"></i> Ne pas utiliser le nom de l'association à des fins personnelles ou commerciales.</li>
+                        <li><i class="fas fa-check-circle"></i> Cotisation volontaire ou symbolique (5$ par mois)</li>
+                    </ul>
+                </div>
+                
+                <div class="membership-point">
+                    <h4><i class="fas fa-handshake"></i> 3. Engagement attendu</h4>
+                    <p>Chaque membre est invité à faire preuve d'engagement et de responsabilité dans ses missions, à respecter les décisions collectives et à contribuer positivement à l'atmosphère de travail et de solidarité au sein de l'association.</p>
+                </div>
+                
+                <div class="membership-point">
+                    <h4><i class="fas fa-ban"></i> 4. Conditions de suspension ou exclusion</h4>
+                    <p>Tout manquement grave aux valeurs ou règlements de l'association, comportement inapproprié, ou absence répétée sans justification pourra entraîner la suspension ou l'exclusion du membre après délibération du comité directeur.</p>
+                </div>
+                
+                <div class="membership-cta">
+                    <p>Rejoignez-nous dans cette belle aventure humaine et solidaire !</p>
+                    <a href="#contact" class="btn">Devenir membre</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-nous</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info animate-on-scroll">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Adresse</h4>
+                            <p>République Démocratique du Congo</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Téléphone</h4>
+                            <p>+243 826 765 541</p>
+                        </div>
+                    </div>
+                  
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>WhatsApp</h4>
+                            <p>+243 826 765 541</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form animate-on-scroll">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Votre email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="sujet" placeholder="Sujet" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="5" id="message" placeholder="Votre message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Together for Orphans</h2>
+                    <p>"Ton cœur peut changer une vie"</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#vision">Vision & Mission</a></li>
+                        <li><a href="#values">Nos valeurs</a></li>
+                        <li><a href="#structure">Structure</a></li>
+                        <li><a href="#membership">Adhésion</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Suivez-nous</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1GH5hKt4Yg/?mibextid=LQQJ4d"target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@togetherfororphans3?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://chat.whatsapp.com/GAFhSRdU4aXIpIhN3S0sbY?mode=ac_t"target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Together for Orphans. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="popup-overlay" id="myPopup">
+        <div class="popup-content">
+            <span class="popup-close" id="closePopup">&times;</span>
+            <div class="popup-media">
+                <img src="novielink pub.png" alt="Image publicitaire">
+                
+                </div>
+            <h3>Espace réservé !</h3>
+            <p>Zone Publicitaire Novielink!</p>
+            <a href="https://wa.me/243826900824" class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contactez-nous
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.querySelector('i').classList.toggle('fa-bars');
+            mobileMenu.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Animation au défilement
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+        
+        // Formulaire de contact pour WhatsApp
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nom = document.getElementById('nom').value;
+            const email = document.getElementById('email').value;
+            const sujet = document.getElementById('sujet').value;
+            const message = document.getElementById('message').value;
+            
+            const whatsappNumber = '243826765541';
+            const formattedMessage = `Bonjour, je suis ${nom} et je vous écris concernant le sujet suivant : ${sujet}. Mon email est ${email}. Mon message est : ${message}`;
+            const encodedMessage = encodeURIComponent(formattedMessage);
+            
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            // Optionnel : Réinitialiser le formulaire après l'envoi
+            this.reset();
+        });
+        
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // Logique de la pop-up
+        const popupOverlay = document.getElementById('myPopup');
+        const closePopupBtn = document.getElementById('closePopup');
+
+        // Fonction pour afficher la pop-up
+        function showPopup() {
+            popupOverlay.classList.add('active');
+            // Masquer automatiquement après 5 secondes
+            setTimeout(() => {
+                hidePopup();
+            }, 5000); // 5000 ms = 5 secondes
+        }
+
+        // Fonction pour cacher la pop-up
+        function hidePopup() {
+            popupOverlay.classList.remove('active');
+        }
+
+        // Afficher la pop-up au chargement de la page
+        window.addEventListener('load', showPopup);
+
+        // Fermer la pop-up en cliquant sur le bouton de fermeture
+        closePopupBtn.addEventListener('click', hidePopup);
+
+        // Fermer la pop-up en cliquant en dehors du contenu (sur l'overlay)
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) {
+                hidePopup();
+            }
+        });
+    </script>
+</body>
+</html>
