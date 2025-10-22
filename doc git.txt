@@ -18,5 +18,7 @@ git commit
    :q! quitter sans confirmation donc annule les message 
 
 git push origin main   ou git push origin master 
+  ce deux commande sero effectuer pour mettre à jour le repository
+  ensuite le rest que de git push et add 
 
   
